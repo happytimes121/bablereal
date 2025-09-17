@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Babbler Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #f0f2f5; margin: 0; }
+    .container { max-width: 400px; margin: 40px auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 10px #0001; padding: 26px 20px; }
+    .logo { text-align: center; margin-bottom: 20px; }
+    .logo h1 { font-size: 2.2em; color: #007bff; margin: 0; }
+    .google-btn { background: #4285F4; color: #fff; border: none; border-radius: 5px; padding: 12px 20px; font-size: 1em; width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .google-btn img { width: 26px; height: 26px; margin-right: 12px; }
+    .chat-box { height: 350px; overflow-y: auto; border: 1px solid #eee; border-radius: 7px; padding: 12px; margin-bottom: 16px; background: #fafafb;}
+    .message { display: flex; align-items: center; margin-bottom: 11px;}
+    .message img { width: 32px; height: 32px; border-radius: 50%; margin-right: 10px;}
+    .message .bubble { background: #e4ecfa; padding: 7px 12px; border-radius: 8px; }
+    .message .bubble.mine { background: #c3e4fc; font-weight: 500;}
+    .message .name { color: #007bff; font-size: 0.93em; margin-right: 8px;}
+    .chat-form { display: flex; }
+    .chat-form input { flex: 1; padding: 10px; border-radius: 5px; border: 1px solid #ccc; margin-right: 7px;}
+    .chat-form button { padding: 10px 18px; background: #007bff; color: #fff; border: none; border-radius: 5px; cursor: pointer;}
+    .signout-btn { float: right; margin: 0 0 16px 0; background: #eee; color: #333; border: none; border-radius: 5px; padding: 6px 14px; cursor: pointer;}
+  </style>
+</head>
+<body>
+  <div class="container" id="signup-screen">
+    <div class="logo">
+      <h1>Babbler Chat</h1>
+    </div>
+    <button class="google-btn" onclick="toggleScreens()">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Logo"/>
+      Sign up / Sign in with Google
+    </button>
+  </div>
+
+  <div class="container" id="chat-screen" style="display:none;">
+    <button class="signout-btn" onclick="toggleScreens()">Sign Out</button>
+    <div class="chat-box" id="messages">
+      <div class="message mine">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+        <span class="name">You</span>
+        <span class="bubble mine">Hey, welcome to Babbler Chat!</span>
+      </div>
+      <div class="message">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="User">
+        <span class="name">Jane</span>
+        <span class="bubble">Hi! Nice to meet you 😊</span>
+      </div>
+    </div>
+    <form class="chat-form" onsubmit="event.preventDefault(); sendMessage();">
+      <input type="text" id="chat-input" placeholder="Type your message..." required>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    function toggleScreens() {
+      const signup = document.getElementById('signup-screen');
+      const chat = document.getElementById('chat-screen');
+      if (signup.style.display !== 'none') {
+        signup.style.display = 'none';
+        chat.style.display = '';
+      } else {
+        chat.style.display = 'none';
+        signup.style.display = '';
+      }
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const messages = document.getElementById('messages');
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'message mine';
+      msgDiv.innerHTML = `
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+        <span class="name">You</span>
+        <span class="bubble mine">${text}</span>
+      `;
+      messages.appendChild(msgDiv);
+      messages.scrollTop = messages.scrollHeight;
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
